@@ -10,7 +10,7 @@ import com.kotlinorm.beans.task.KronosAtomicActionTask
 import com.kotlinorm.beans.task.KronosAtomicQueryTask
 import com.kotlinorm.enums.KLoggerType
 import com.kotlinorm.enums.KOperationType
-import com.kotlinorm.orm.ddl.table
+import com.kotlinorm.orm.ddl.schema
 import com.kotlinorm.utils.GeneratedTypeProvider
 import java.math.BigDecimal
 import java.math.BigInteger
@@ -78,8 +78,8 @@ class AndroidKronosIntegrationTest {
         }
         assertNull(repository.all().firstOrNull { it.title == rollbackTitle })
 
-        application.database.table.dropTable(MarkdownDocument())
-        application.database.table.syncTable(MarkdownDocument())
+        application.database.schema.dropTable(MarkdownDocument())
+        application.database.schema.syncTable(MarkdownDocument())
     }
 
     @Test

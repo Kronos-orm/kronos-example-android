@@ -2,17 +2,17 @@ package com.kotlinorm.example.android
 
 import com.kotlinorm.orm.delete.delete
 import com.kotlinorm.orm.insert.insert
-import com.kotlinorm.orm.select.select
+import com.kotlinorm.orm.select.map
 import com.kotlinorm.orm.update.update
 
 class DocumentRepository {
     fun all(): List<MarkdownDocument> = MarkdownDocument()
-        .select()
+        .map()
         .orderBy { it.updatedAt.desc() }
         .toList()
 
     fun find(id: Long): MarkdownDocument? = MarkdownDocument()
-        .select()
+        .map()
         .where { it.id == id }
         .firstOrNull()
 

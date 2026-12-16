@@ -1,6 +1,6 @@
 # Kronos ORM Android 示例
 
-该仓库通过一个完整的 CRUD 应用演示 **Kronos ORM 0.4.0 在 Android 上的使用方式**。示例以 Markdown 笔记本作为业务场景，使用 Android 原生 View、SQLite 和 Markwon 实现。
+该仓库通过一个完整的 CRUD 应用演示 **Kronos ORM 0.4.1-SNAPSHOT 在 Android 上的使用方式**。示例以 Markdown 笔记本作为业务场景，使用 Android 原生 View、SQLite 和 Markwon 实现。
 
 ## 功能
 
@@ -17,7 +17,7 @@
 `MarkdownDocument` 是 `KPojo` 数据模型，通过以下代码同步 SQLite 表结构：
 
 ```kotlin
-database.table.syncTable(MarkdownDocument())
+database.schema.syncTable(MarkdownDocument())
 ```
 
 `DocumentRepository` 展示了：
@@ -43,7 +43,7 @@ database.table.syncTable(MarkdownDocument())
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-示例使用 Kotlin `2.4.21`、Android Gradle Plugin `8.13.2`、Kronos `0.4.0` 和 Markwon `4.6.2`。
+示例使用 Kotlin `2.4.21`、Android Gradle Plugin `8.13.2`、Kronos `0.4.1-SNAPSHOT` 和 Markwon `4.6.2`。
 
 SQLite 适配器支持 Android 事务块，具体事务行为见 Android SQLite 指南。
 
