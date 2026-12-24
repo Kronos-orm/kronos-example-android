@@ -1,18 +1,17 @@
 package com.kotlinorm.example.android
 
-import com.kotlinorm.orm.delete.delete
 import com.kotlinorm.orm.insert.insert
-import com.kotlinorm.orm.select.map
-import com.kotlinorm.orm.update.update
+import com.kotlinorm.orm.select.where
+import com.kotlinorm.orm.select.select
 
 class DocumentRepository {
     fun all(): List<MarkdownDocument> = MarkdownDocument()
-        .map()
-        .orderBy { it.updatedAt.desc() }
+        .select()
+        .orderByDesc { it.updatedAt }
         .toList()
 
     fun find(id: Long): MarkdownDocument? = MarkdownDocument()
-        .map()
+        .select()
         .where { it.id == id }
         .firstOrNull()
 
@@ -37,35 +36,34 @@ class DocumentRepository {
         val favorite = document.favorite == true
         val updatedAt = System.currentTimeMillis()
 
-        MarkdownDocument(id = id)
-            .update()
-            .set {
+        MarkdownDocument()
+            .where { it.id == id }
+            .update {
                 it.title = title
                 it.content = content
                 it.favorite = favorite
                 it.updatedAt = updatedAt
             }
-            .by { it.id }
             .execute()
 
         return find(id) ?: error("The updated document could not be loaded")
     }
 
     fun setFavorite(document: MarkdownDocument, favorite: Boolean) {
-        MarkdownDocument(id = document.id)
-            .update()
-            .set {
+        val id = requireNotNull(document.id) { "Document id is required" }
+        MarkdownDocument()
+            .where { it.id == id }
+            .update {
                 it.favorite = favorite
                 it.updatedAt = System.currentTimeMillis()
             }
-            .by { it.id }
             .execute()
     }
 
     fun delete(id: Long) {
-        MarkdownDocument(id = id)
+        MarkdownDocument()
+            .where { it.id == id }
             .delete()
-            .by { it.id }
             .execute()
     }
 }

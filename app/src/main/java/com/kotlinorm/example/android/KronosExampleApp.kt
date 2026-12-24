@@ -19,7 +19,7 @@ class KronosExampleApp : Application() {
 
         database = AndroidSQLiteDataSourceWrapper(this)
         KronosLoggerApp.detectLoggerImplementation()
-        Kronos.dataSource = { database }
+        Kronos.dataSource = database
 
         schemaReady = schemaExecutor.submit {
             database.schema.syncTable(MarkdownDocument())

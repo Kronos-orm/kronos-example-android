@@ -104,11 +104,11 @@ class AndroidSQLiteDataSourceWrapper(context: Context) : KronosDataSourceWrapper
             }
         }.toIntArray()
 
-    override fun transact(
+    override fun <T> transact(
         isolation: TransactionIsolation?,
         timeout: Int?,
-        block: TransactionScope.() -> Any?
-    ): Any? {
+        block: TransactionScope.() -> T
+    ): T {
         require(isolation == null) { "Android SQLite does not expose JDBC isolation levels" }
         require(timeout == null) { "Android SQLite does not expose JDBC transaction timeouts" }
 
