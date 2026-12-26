@@ -3,7 +3,7 @@ package com.kotlinorm.example.android
 import android.app.Application
 import com.kotlinorm.Kronos
 import com.kotlinorm.KronosLoggerApp
-import com.kotlinorm.orm.ddl.table
+import com.kotlinorm.orm.ddl.schema
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
@@ -19,10 +19,10 @@ class KronosExampleApp : Application() {
 
         database = AndroidSQLiteDataSourceWrapper(this)
         KronosLoggerApp.detectLoggerImplementation()
-        Kronos.dataSource = { database }
+        Kronos.dataSource = database
 
         schemaReady = schemaExecutor.submit {
-            database.table.syncTable(MarkdownDocument())
+            database.schema.syncTable(MarkdownDocument())
         }
     }
 

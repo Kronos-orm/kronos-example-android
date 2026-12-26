@@ -1,6 +1,6 @@
 # Kronos ORM Android Example
 
-This repository demonstrates **Kronos ORM 0.4.0 on Android** through a complete CRUD application. The example uses a Markdown notebook as its business scenario, with Android platform views, SQLite, and Markwon.
+This repository demonstrates **Kronos ORM 0.5.0 on Android** through a complete CRUD application. The example uses a Markdown notebook as its business scenario, with Android platform views, SQLite, and Markwon.
 
 ## Features
 
@@ -17,15 +17,17 @@ This repository demonstrates **Kronos ORM 0.4.0 on Android** through a complete 
 `MarkdownDocument` is a `KPojo` model. The application keeps the SQLite schema synchronized through:
 
 ```kotlin
-database.table.syncTable(MarkdownDocument())
+import com.kotlinorm.orm.ddl.schema
+
+database.schema.syncTable(MarkdownDocument())
 ```
 
 `DocumentRepository` demonstrates:
 
 - `insert().withId().execute()` for generated SQLite identity IDs
 - typed `select()` queries and explicit primary-key conditions
-- `update().set { ... }.by { it.id }.execute()`
-- `delete().by { it.id }.execute()`
+- `where { it.id == id }.update { it.title = title }.execute()`
+- `where { it.id == id }.delete().execute()`
 
 Android's `SQLiteDatabase` is connected to Kronos through the included `AndroidSQLiteDataSourceWrapper`. Database work runs on a single background executor. The [Android SQLite guide](https://kotlinorm.com/#/documentation/en/database/android-sqlite) covers the Android/JVM setup, wrapper responsibilities, transactions, and logging.
 
@@ -43,7 +45,7 @@ Install the APK on an emulator or device:
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The sample uses Kotlin `2.4.21`, Android Gradle Plugin `8.13.2`, Kronos `0.4.0`, and Markwon `4.6.2`.
+The sample uses Kotlin `2.5.0`, Android Gradle Plugin `8.13.2`, Kronos `0.5.0`, and Markwon `4.6.2`.
 
 The SQLite adapter supports Android transaction blocks. The Android SQLite guide describes the available transaction behavior.
 
